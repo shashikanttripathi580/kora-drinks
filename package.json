@@ -1,0 +1,22 @@
+{
+  "name": "kora-crafted-drinks",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "KŌRA — Cinematic interactive artisanal drinks experience built with HTML5, CSS3, Vanilla JS, and Node.js 18+.",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "drinks",
+    "interactive",
+    "vanilla-js",
+    "parallax",
+    "animation"
+  ],
+  "license": "MIT"
+}

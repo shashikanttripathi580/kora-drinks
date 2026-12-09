@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>KŌRA — Crafted Cold Clouds &amp; Botanical Brews</title>
+  <meta name="description" content="KŌRA crafts cold-aerated fruit clouds, ceremonial Uji matcha, and single-origin iced espresso drinks made to order.">
+  <meta name="theme-color" content="#C81D46" id="meta-theme-color">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Skip to main content -->
+  <a class="skip-link" href="#hero">Skip to main experience</a>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#hero" class="brand-mark" aria-label="KŌRA Home">
+        <span class="brand-wordmark">KŌRA</span>
+        <span class="brand-sub">COLD BAR</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#hero" class="nav-link">Flavours</a>
+        <a href="#menu" class="nav-link">Menu</a>
+        <a href="#story" class="nav-link">Our Craft</a>
+        <a href="#footer" class="nav-link">Visit</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-icon-pill motion-toggle" id="motion-toggle" aria-pressed="false" title="Toggle reduced motion">
+          <span class="motion-dot" aria-hidden="true"></span>
+          <span class="motion-label">Motion</span>
+        </button>
+
+        <button type="button" class="cart-trigger" id="cart-trigger" aria-label="Open shopping cart" aria-expanded="false" aria-controls="cart-drawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-trigger-text">Bag</span>
+          <span class="cart-badge" id="cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECTION 1: IMMERSIVE HERO & FLAVOUR STAGE -->
+    <section class="hero" id="hero" aria-label="Interactive drink showcase">
+      <!-- Dynamic Flavour Background Layers -->
+      <div class="hero-bg" id="hero-bg" aria-hidden="true">
+        <div class="hero-bg-current" id="hero-bg-current"></div>
+        <div class="hero-bg-next" id="hero-bg-next"></div>
+        <div class="hero-glow" id="hero-glow"></div>
+        <div class="hero-grain"></div>
+      </div>
+
+      <!-- Oversized Display Typography Behind Cup -->
+      <div class="hero-backdrop-type" aria-hidden="true">
+        <h1 class="flavour-display-title" id="hero-flavour-title">STRAWBERRY BLISS</h1>
+      </div>
+
+      <!-- Floating Ingredients Parallax Layer -->
+      <div class="ingredients-layer" id="ingredients-layer" aria-hidden="true"></div>
+
+      <!-- Main Hero Grid -->
+      <div class="hero-layout">
+        <!-- Left Column: Flavour Editorial Copy -->
+        <div class="hero-info" id="hero-info">
+          <div class="hero-meta-row">
+            <span class="hero-category-pill" id="hero-category">Fruit Clouds</span>
+            <span class="hero-specs" id="hero-specs">210 kcal · 0 mg caffeine</span>
+          </div>
+
+          <p class="hero-tagline" id="hero-tagline">Wild alpine berries whipped into velvet cream.</p>
+          <p class="hero-description" id="hero-description">
+            Sun-ripened Mara des Bois strawberry coulis folded under cold-whisked Madagascar vanilla cloud foam and crystal ice.
+          </p>
+
+          <div class="hero-notes" id="hero-notes" aria-label="Tasting notes"></div>
+
+          <div class="hero-price-row">
+            <div class="price-stack">
+              <span class="price-label">Configured cup</span>
+              <span class="hero-price" id="hero-price">$6.80</span>
+            </div>
+            <button type="button" class="btn-primary hero-quick-add" id="hero-quick-add">
+              <span>Add to Bag</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+            <button type="button" class="btn-ghost mobile-customizer-open" id="mobile-customizer-open">
+              Customize
+            </button>
+          </div>
+        </div>
+
+        <!-- Center Stage: Interactive Drag/Swipe Cup -->
+        <div class="hero-stage" id="hero-stage" role="region" aria-roledescription="carousel" aria-label="Drink flavours">
+          <div class="cup-shadow" id="cup-shadow" aria-hidden="true"></div>
+          <div class="cup-viewport" id="cup-viewport">
+            <img
+              src="assets/images/drinks/strawberry-bliss.webp"
+              alt="Strawberry Bliss iced drink"
+              class="cup-image cup-current"
+              id="cup-current"
+              draggable="false"
+            >
+          </div>
+
+          <!-- Left / Right Arrow Controls -->
+          <div class="stage-arrows">
+            <button type="button" class="arrow-btn" id="prev-flavour" aria-label="Previous flavour">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <button type="button" class="arrow-btn" id="next-flavour" aria-label="Next flavour">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+
+          <div class="swipe-hint" id="swipe-hint" aria-hidden="true">
+            <span>Drag or swipe to switch</span>
+          </div>
+        </div>
+
+        <!-- Right Column: Glass Drink Customizer (Desktop Floating Panel / Mobile Bottom Sheet) -->
+        <div class="customizer-backdrop" id="customizer-backdrop" aria-hidden="true"></div>
+        <aside class="customizer-panel" id="customizer-panel" aria-label="Customize your drink">
+          <div class="sheet-handle-bar" id="sheet-handle-bar" aria-hidden="true">
+            <span class="sheet-handle"></span>
+          </div>
+
+          <div class="customizer-header">
+            <div>
+              <span class="customizer-eyebrow">Customize Cup</span>
+              <h2 class="customizer-title" id="customizer-drink-name">Strawberry Bliss</h2>
+            </div>
+            <button type="button" class="customizer-close" id="customizer-close" aria-label="Close customizer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+
+          <div class="customizer-body">
+            <!-- Size -->
+            <div class="custom-group" data-option="size">
+              <div class="custom-group-head">
+                <span class="custom-label">Size</span>
+                <span class="custom-selected-value" id="val-size">Medium · 16 oz</span>
+              </div>
+              <div class="option-grid option-grid-3" id="opt-size" role="radiogroup" aria-label="Drink size"></div>
+            </div>
+
+            <!-- Milk -->
+            <div class="custom-group" data-option="milk">
+              <div class="custom-group-head">
+                <span class="custom-label">Milk Base</span>
+                <span class="custom-selected-value" id="val-milk">Regular</span>
+              </div>
+              <div class="option-grid option-grid-3" id="opt-milk" role="radiogroup" aria-label="Milk base"></div>
+            </div>
+
+            <!-- Sweetness -->
+            <div class="custom-group" data-option="sweetness">
+              <div class="custom-group-head">
+                <span class="custom-label">Sweetness</span>
+                <span class="custom-selected-value" id="val-sweetness">50%</span>
+              </div>
+              <div class="option-grid option-grid-5" id="opt-sweetness" role="radiogroup" aria-label="Sweetness level"></div>
+            </div>
+
+            <!-- Ice -->
+            <div class="custom-group" data-option="ice">
+              <div class="custom-group-head">
+                <span class="custom-label">Ice Level</span>
+                <span class="custom-selected-value" id="val-ice">Normal</span>
+              </div>
+              <div class="option-grid option-grid-3" id="opt-ice" role="radiogroup" aria-label="Ice level"></div>
+            </div>
+
+            <!-- Add-ons -->
+            <div class="custom-group" data-option="addons">
+              <div class="custom-group-head">
+                <span class="custom-label">Add-ons</span>
+                <span class="custom-selected-value" id="val-addons">None</span>
+              </div>
+              <div class="option-grid option-grid-addons" id="opt-addons" role="group" aria-label="Drink add-ons"></div>
+            </div>
+          </div>
+
+          <div class="customizer-footer">
+            <div class="customizer-total">
+              <span class="total-caption">Total</span>
+              <span class="total-amount" id="customizer-total-price">$6.80</span>
+            </div>
+            <button type="button" class="btn-add-cup" id="add-to-cart-btn">
+              <span>Add to Bag</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+              </svg>
+            </button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Bottom Thumbnail Flavour Selector -->
+      <div class="flavour-rail-wrap">
+        <div class="flavour-thumbs" id="flavour-thumbs" role="tablist" aria-label="Choose drink flavour"></div>
+      </div>
+
+      <!-- Mobile Sticky Customizer Dock -->
+      <div class="mobile-dock" id="mobile-dock">
+        <button type="button" class="mobile-dock-customize" id="mobile-dock-customize">
+          <span class="dock-meta" id="mobile-dock-summary">Medium · Regular · 50%</span>
+          <span class="dock-action">Customize</span>
+        </button>
+        <button type="button" class="mobile-dock-add" id="mobile-dock-add">
+          <span id="mobile-dock-price">$6.80</span>
+          <span>Add</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 2: FILTERABLE DRINKS MENU -->
+    <section class="menu-section" id="menu" aria-labelledby="menu-heading">
+      <div class="section-container">
+        <div class="menu-header">
+          <div>
+            <span class="section-eyebrow">01 / CURATED MENU</span>
+            <h2 class="section-title" id="menu-heading">Six signature pours, cold-crafted daily.</h2>
+          </div>
+
+          <div class="menu-filters" id="menu-filters" role="tablist" aria-label="Filter menu by category"></div>
+        </div>
+
+        <div class="menu-grid" id="menu-grid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: BRAND STORY WITH SCROLL-TRIGGERED TEXT ANIMATIONS -->
+    <section class="story-section" id="story" aria-labelledby="story-heading">
+      <div class="section-container">
+        <div class="story-layout">
+          <div class="story-sticky">
+            <span class="section-eyebrow">02 / THE KŌRA METHOD</span>
+            <h2 class="story-lead" id="story-heading">
+              Texture is the quiet architecture of flavour.
+            </h2>
+            <p class="story-sub">
+              Every cup begins with cold-pressed fruit reductions, stone-milled botanicals, and micro-aerated clouds calibrated to linger on the palate.
+            </p>
+
+            <div class="story-metrics">
+              <div class="metric-card">
+                <span class="metric-value">3°C</span>
+                <span class="metric-label">Cold foam aeration</span>
+              </div>
+              <div class="metric-card">
+                <span class="metric-value">40s</span>
+                <span class="metric-label">Micro-bubble spin</span>
+              </div>
+              <div class="metric-card">
+                <span class="metric-value">100%</span>
+                <span class="metric-label">Whole fruit &amp; tea</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="story-chapters" id="story-chapters"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SECTION 4: LARGE TYPOGRAPHY FOOTER -->
+  <footer class="site-footer" id="footer">
+    <div class="section-container">
+      <div class="footer-top">
+        <div class="footer-col">
+          <span class="footer-label">Tasting Room</span>
+          <p class="footer-copy">
+            214 Crosby Street, SoHo<br>
+            New York, NY 10012
+          </p>
+          <p class="footer-hours">Daily · 08:00 — 21:00</p>
+        </div>
+
+        <div class="footer-col">
+          <span class="footer-label">Direct Contact</span>
+          <a href="mailto:hello@koracoldbar.example" class="footer-link">hello@koracoldbar.example</a>
+          <a href="tel:+12125550194" class="footer-link">+1 (212) 555-0194</a>
+          <p class="footer-hours">Wholesale &amp; Pop-ups</p>
+        </div>
+
+        <div class="footer-col">
+          <span class="footer-label">Social &amp; Audio</span>
+          <div class="social-links">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="footer-link">Instagram</a>
+            <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="footer-link">TikTok</a>
+            <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="footer-link">X / Twitter</a>
+            <a href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="footer-link">Barista Playlist</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-monumental" aria-hidden="true">
+        <span>KŌRA</span>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 KŌRA Cold Bar. Crafted original concept.</span>
+        <span>Demo storefront — no live payments processed.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SHOPPING CART DRAWER -->
+  <div class="cart-backdrop" id="cart-backdrop" aria-hidden="true"></div>
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true">
+    <div class="cart-header">
+      <div>
+        <span class="cart-eyebrow">Your Tray</span>
+        <h2 class="cart-title" id="cart-title">Order Bag (<span id="cart-count-title">0</span>)</h2>
+      </div>
+      <button type="button" class="cart-close" id="cart-close" aria-label="Close bag">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="cart-items" id="cart-items"></div>
+
+    <div class="cart-footer" id="cart-footer">
+      <div class="cart-summary-lines">
+        <div class="summary-line">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">$0.00</span>
+        </div>
+        <div class="summary-line">
+          <span>Cold Bar Packaging</span>
+          <span>Included</span>
+        </div>
+        <div class="summary-line summary-total">
+          <span>Total</span>
+          <span id="cart-total">$0.00</span>
+        </div>
+      </div>
+
+      <button type="button" class="btn-checkout" id="demo-checkout-btn">
+        Place Demo Order
+      </button>
+      <p class="checkout-note">Interactive demo checkout — no card or payment required.</p>
+    </div>
+
+    <!-- Demo Order Confirmation Overlay -->
+    <div class="checkout-success" id="checkout-success" hidden>
+      <div class="success-badge">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <span class="success-ticket" id="success-ticket">TICKET #KR-408</span>
+      <h3>Your cups are hitting the cold whisk.</h3>
+      <p>This is a simulated demo order. Your custom tray has been cleared and is ready for another round.</p>
+      <button type="button" class="btn-checkout" id="checkout-done-btn">Back to Cold Bar</button>
+    </div>
+  </aside>
+
+  <!-- Flying Cup Animation Layer -->
+  <div class="fly-layer" id="fly-layer" aria-hidden="true"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
